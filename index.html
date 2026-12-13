@@ -3,17 +3,288 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>My Crystallography Apps</title>
+  <title>My Crystallography &amp; Materials Apps</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 4rem auto; padding: 0 1rem; background: #0f172a; color: #f8fafc; }
-    a { display: block; padding: 1rem; margin: 0.75rem 0; background: #1e293b; color: #38bdf8; text-decoration: none; border-radius: 8px; }
-    a:hover { background: #334155; }
+    :root {
+      --bg-base: #070b14;
+      --card-bg: rgba(15, 23, 42, 0.82);
+      --card-border: rgba(148, 163, 184, 0.18);
+      --accent: #38bdf8;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      color: var(--text-main);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 18% 15%, rgba(56, 189, 248, 0.14), transparent 42%),
+        radial-gradient(circle at 82% 80%, rgba(99, 102, 241, 0.14), transparent 45%),
+        radial-gradient(rgba(148, 163, 184, 0.16) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 28px 28px;
+      padding: 3rem 1.25rem 4rem;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    /* Profile Header */
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(12px);
+      border-radius: 16px;
+      padding: 1.5rem 2rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .avatar-wrap {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      flex-shrink: 0;
+    }
+
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+      background: #1e293b;
+    }
+
+    .profile-info h1 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.35rem;
+    }
+
+    .profile-info p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      line-height: 1.5;
+    }
+
+    .section-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    /* App Cards Grid */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .app-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(10px);
+      border-radius: 14px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .app-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 14px 30px rgba(56, 189, 248, 0.16);
+    }
+
+    .app-thumb {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      background: #0b1120;
+      border-bottom: 1px solid var(--card-border);
+      overflow: hidden;
+    }
+
+    .app-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .app-card:hover .app-thumb img {
+      transform: scale(1.04);
+    }
+
+    .app-body {
+      padding: 1.2rem 1.35rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .app-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 0.45rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .app-title span.arrow {
+      color: var(--accent);
+      transition: transform 0.2s ease;
+    }
+
+    .app-card:hover .app-title span.arrow {
+      transform: translateX(4px);
+    }
+
+    .app-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    @media (max-width: 600px) {
+      .profile-header {
+        flex-direction: column;
+        text-align: center;
+        padding: 1.5rem 1.25rem;
+      }
+    }
   </style>
 </head>
 <body>
-  <h1>My Apps</h1>
-  <a href="./Crystal-Explorer-App/dist/">Open Crystal-Explorer-App &rarr;</a>
-  <a href="./Crystal-Orientation-Viewer/dist/">Open Crystal-Orientation-Viewer &rarr;</a>
-  <a href="./CrystOR-App/dist/">Open CrystOR-App &rarr;</a>
+  <main class="container">
+    <!-- Profile Section -->
+    <header class="profile-header">
+      <div class="avatar-wrap">
+        <img src="./assets/profile.jpg" alt="Manasij" onerror="this.style.display='none'" />
+      </div>
+      <div class="profile-info">
+        <h1>Interactive Crystallography &amp; Materials Web Apps</h1>
+        <p>
+          Browser-based 3D visualization and modeling tools for crystal structures, orientation relationships,
+          generalized stacking fault energy (GSFE) simulations, and crystal plasticity hardening laws.
+        </p>
+      </div>
+    </header>
+
+    <div class="section-label">Applications</div>
+
+    <!-- Apps Grid -->
+    <section class="apps-grid">
+      <a class="app-card" href="./Crystal-Explorer-App/dist/">
+        <div class="app-thumb">
+          <img src="./assets/icon-crystal-explorer.svg" alt="Crystal Explorer App preview" />
+        </div>
+        <div class="app-body">
+          <div class="app-title">
+            <span>Crystal-Explorer-App</span>
+            <span class="arrow">&rarr;</span>
+          </div>
+          <p class="app-desc">
+            Explore metallic unit cells, atomic packing, crystallographic planes/directions, and octahedral &amp; tetrahedral interstitial sites.
+          </p>
+        </div>
+      </a>
+
+      <a class="app-card" href="./Crystal-Orientation-Viewer/dist/">
+        <div class="app-thumb">
+          <img src="./assets/icon-crystal-orientation.svg" alt="Crystal Orientation Viewer preview" />
+        </div>
+        <div class="app-body">
+          <div class="app-title">
+            <span>Crystal-Orientation-Viewer</span>
+            <span class="arrow">&rarr;</span>
+          </div>
+          <p class="app-desc">
+            Interactive 3D viewer for crystal rotations, Bunge Euler angles (&phi;<sub>1</sub>, &Phi;, &phi;<sub>2</sub>), and sample-to-crystal coordinate frames.
+          </p>
+        </div>
+      </a>
+
+      <a class="app-card" href="./CrystOR-App/dist/">
+        <div class="app-thumb">
+          <img src="./assets/icon-crystOR.svg" alt="CrystOR App preview" />
+        </div>
+        <div class="app-body">
+          <div class="app-title">
+            <span>CrystOR-App</span>
+            <span class="arrow">&rarr;</span>
+          </div>
+          <p class="app-desc">
+            Visualize all 14 Bravais lattices, parent&ndash;child orientation relationships (KS, NW, Burgers, Hydrides), and deformation twins.
+          </p>
+        </div>
+      </a>
+
+      <a class="app-card" href="./GSFE-App/dist/">
+        <div class="app-thumb">
+          <img src="./assets/icon-GSFE.svg" alt="GSFE MD Simulation preview" />
+        </div>
+        <div class="app-body">
+          <div class="app-title">
+            <span>GSFE Simulator</span>
+            <span class="arrow">&rarr;</span>
+          </div>
+          <p class="app-desc">
+            Molecular dynamics simulation of atomic plane shearing in FCC, BCC, and HCP lattices with real-time &gamma;(u) and shear stress &tau;(u) curves.
+          </p>
+        </div>
+      </a>
+
+      <a class="app-card" href="./Voce-ppt/dist/">
+        <div class="app-thumb">
+          <img src="./assets/icon-voce-ppt.svg" alt="Voce and Precipitation Hardening preview" />
+        </div>
+        <div class="app-body">
+          <div class="app-title">
+            <span>Voce-ppt Hardening</span>
+            <span class="arrow">&rarr;</span>
+          </div>
+          <p class="app-desc">
+            Interactive graphical explorer for Voce, saturation evolution, and precipitation hardening constitutive equations with multi-curve comparison.
+          </p>
+        </div>
+      </a>
+
+      <a class="app-card" href="./ExtendedVoce-VPSC-fitter-web/dist/">
+        <div class="app-thumb">
+          <img src="./assets/icon-extended-voce-fit.svg" alt="Extended Voce Fit App preview" />
+        </div>
+        <div class="app-body">
+          <div class="app-title">
+            <span>Extended Voce Fit</span>
+            <span class="arrow">&rarr;</span>
+          </div>
+          <p class="app-desc">
+            Interactive curve-fitting tool for experimental and VPSC stress&ndash;strain data using the Extended Voce hardening law with auto-fit and manual sliders.
+          </p>
+        </div>
+      </a>
+    </section>
+  </main>
 </body>
 </html>
