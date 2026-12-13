@@ -3,14 +3,17 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>My Crystallography &amp; Materials Apps</title>
+  <title>Manasij Yadava — Crystallography &amp; Materials Web Apps</title>
   <style>
     :root {
       --bg-base: #070b14;
-      --card-bg: rgba(15, 23, 42, 0.82);
-      --card-border: rgba(148, 163, 184, 0.18);
+      --bg-panel: rgba(15, 23, 42, 0.86);
+      --bg-chip: rgba(30, 41, 59, 0.9);
+      --border-subtle: rgba(148, 163, 184, 0.18);
       --accent: #38bdf8;
+      --accent-green: #34d399;
       --text-main: #f8fafc;
+      --text-secondary: #cbd5e1;
       --text-muted: #94a3b8;
     }
 
@@ -22,86 +25,381 @@
       color: var(--text-main);
       background-color: var(--bg-base);
       background-image:
-        radial-gradient(circle at 18% 15%, rgba(56, 189, 248, 0.14), transparent 42%),
-        radial-gradient(circle at 82% 80%, rgba(99, 102, 241, 0.14), transparent 45%),
-        radial-gradient(rgba(148, 163, 184, 0.16) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 28px 28px;
-      padding: 3rem 1.25rem 4rem;
+        radial-gradient(circle at 12% 20%, rgba(56, 189, 248, 0.08), transparent 40%),
+        radial-gradient(circle at 88% 75%, rgba(99, 102, 241, 0.08), transparent 45%),
+        radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 26px 26px;
+      line-height: 1.45;
     }
 
-    .container {
-      max-width: 1040px;
-      margin: 0 auto;
+    /* Synthetic EBSD IPF Microstructure Header */
+    .ebsd-banner {
+      position: relative;
+      width: 100%;
+      height: 146px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-subtle);
+      background: #0b1120;
     }
 
-    /* Profile Header */
-    .profile-header {
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      backdrop-filter: blur(12px);
-      border-radius: 16px;
-      padding: 1.5rem 2rem;
-      margin-bottom: 2.5rem;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-    }
-
-    .avatar-wrap {
-      width: 92px;
-      height: 92px;
-      border-radius: 50%;
-      padding: 3px;
-      background: linear-gradient(135deg, #38bdf8, #818cf8);
-      flex-shrink: 0;
-    }
-
-    .avatar-wrap img {
+    .ebsd-banner canvas,
+    .ebsd-banner img.ebsd-photo {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
+      opacity: 0.62;
+      filter: contrast(1.08) saturate(1.12);
+    }
+
+    .ebsd-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(7, 11, 20, 0.30) 0%,
+        rgba(7, 11, 20, 0.72) 65%,
+        rgba(7, 11, 20, 0.98) 100%
+      );
+    }
+
+    .ebsd-banner-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1280px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 1.5rem 1.15rem;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .banner-title-group h1 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
+    }
+
+    .banner-title-group p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
+    }
+
+    .ebsd-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(8px);
+      padding: 0.35rem 0.72rem;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .ipf-swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      background: conic-gradient(from 0deg, #ef4444, #22c55e, #3b82f6, #ef4444);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    /* Two-Column Page Layout */
+    .page-shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 4rem;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    /* Left Sidebar Panels */
+    .left-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .side-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--accent);
+      backdrop-filter: blur(10px);
+      border-radius: 10px;
+      padding: 0.95rem 1.05rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .side-panel.identity-panel {
+      border-left-color: var(--accent-green);
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      padding-bottom: 0.5rem;
+      margin-bottom: 0.7rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    /* Compact Researcher Identity Card (Picture + Name + Emails) */
+    .identity-top {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .avatar-ring {
+      width: 62px;
+      height: 62px;
       border-radius: 50%;
+      padding: 2px;
+      background: linear-gradient(135deg, #34d399, #38bdf8);
+      flex-shrink: 0;
+    }
+
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
       display: block;
       background: #1e293b;
     }
 
-    .profile-info h1 {
-      font-size: 1.65rem;
+    .identity-name h2 {
+      font-size: 1.05rem;
       font-weight: 700;
-      letter-spacing: -0.01em;
-      margin-bottom: 0.35rem;
+      color: var(--text-main);
+      line-height: 1.25;
     }
 
-    .profile-info p {
+    .identity-name span {
+      display: block;
+      font-size: 0.78rem;
       color: var(--text-muted);
-      font-size: 0.98rem;
-      line-height: 1.5;
+      margin-top: 0.15rem;
     }
 
-    .section-label {
-      font-size: 0.85rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+    .email-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .email-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      background: rgba(30, 41, 59, 0.55);
+      padding: 0.32rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .email-item a {
       color: var(--accent);
-      margin-bottom: 1rem;
+      text-decoration: none;
     }
 
-    /* App Cards Grid */
+    .email-item a:hover { text-decoration: underline; }
+
+    .copy-btn {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      padding: 0.12rem 0.42rem;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      color: var(--text-main);
+      border-color: var(--accent);
+    }
+
+    /* Sidebar IDs & Links */
+    .id-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.52rem;
+    }
+
+    .id-list li {
+      display: flex;
+      flex-direction: column;
+      font-size: 0.83rem;
+    }
+
+    .id-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .id-list a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .id-list a:hover { text-decoration: underline; }
+
+    .link-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      padding: 0.25rem 0;
+    }
+
+    .link-row a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .link-row a:hover { text-decoration: underline; }
+
+    .link-row span.ext {
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+
+    /* Static Research Interests Badges */
+    .interest-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .interest-chip {
+      display: inline-block;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      background: var(--bg-chip);
+      border: 1px solid var(--border-subtle);
+      padding: 0.25rem 0.52rem;
+      border-radius: 6px;
+      user-select: text;
+    }
+
+    /* Right Workspace Column */
+    .right-workspace {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      min-width: 0;
+    }
+
+    /* Search & Filter Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(10px);
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 260px;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: #090e1a;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-size: 0.92rem;
+      padding: 0.55rem 2.2rem 0.55rem 0.85rem;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18);
+    }
+
+    .clear-search {
+      position: absolute;
+      right: 0.55rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: none;
+    }
+
+    .apps-count {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .nav-pills {
+      display: flex;
+      gap: 0.45rem;
+    }
+
+    .nav-pill {
+      background: #090e1a;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+
+    .nav-pill:hover,
+    .nav-pill.active {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Apps Grid */
     .apps-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 1.25rem;
     }
 
     .app-card {
       display: flex;
       flex-direction: column;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
       backdrop-filter: blur(10px);
-      border-radius: 14px;
+      border-radius: 12px;
       overflow: hidden;
       text-decoration: none;
       color: inherit;
@@ -111,14 +409,14 @@
     .app-card:hover {
       transform: translateY(-4px);
       border-color: var(--accent);
-      box-shadow: 0 14px 30px rgba(56, 189, 248, 0.16);
+      box-shadow: 0 12px 28px rgba(56, 189, 248, 0.16);
     }
 
     .app-thumb {
       width: 100%;
       aspect-ratio: 3 / 2;
-      background: #0b1120;
-      border-bottom: 1px solid var(--card-border);
+      background: #090d16;
+      border-bottom: 1px solid var(--border-subtle);
       overflow: hidden;
     }
 
@@ -135,17 +433,17 @@
     }
 
     .app-body {
-      padding: 1.2rem 1.35rem 1.4rem;
+      padding: 1rem 1.15rem 1.15rem;
       display: flex;
       flex-direction: column;
       flex-grow: 1;
     }
 
     .app-title {
-      font-size: 1.15rem;
+      font-size: 1.05rem;
       font-weight: 600;
       color: var(--text-main);
-      margin-bottom: 0.45rem;
+      margin-bottom: 0.4rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -161,130 +459,728 @@
     }
 
     .app-desc {
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       color: var(--text-muted);
-      line-height: 1.45;
+      margin-bottom: 0.75rem;
+      flex-grow: 1;
     }
 
-    @media (max-width: 600px) {
-      .profile-header {
-        flex-direction: column;
-        text-align: center;
-        padding: 1.5rem 1.25rem;
+    .app-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .app-tag {
+      font-size: 0.7rem;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 2.5rem 1rem;
+      background: var(--bg-panel);
+      border: 1px dashed var(--border-subtle);
+      border-radius: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Feedback & Threaded Replies Section */
+    .feedback-section {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      padding: 1.35rem 1.5rem;
+    }
+
+    .feedback-header {
+      padding-bottom: 0.85rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .feedback-header h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+
+    .feedback-header p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .thread-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .thread-row {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .thread-form input,
+    .thread-form select,
+    .thread-form textarea {
+      background: #090e1a;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.88rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    .thread-form input:focus,
+    .thread-form select:focus,
+    .thread-form textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .thread-form textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .btn-primary {
+      align-self: flex-start;
+      background: var(--accent);
+      color: #06101f;
+      font-weight: 700;
+      font-size: 0.85rem;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover { filter: brightness(1.08); }
+
+    .comment-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .comment-card {
+      background: rgba(9, 14, 26, 0.75);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+    }
+
+    .comment-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .comment-author {
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .comment-topic {
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--text-secondary);
+      padding: 0.1rem 0.45rem;
+      border-radius: 4px;
+      margin-left: 0.4rem;
+    }
+
+    .comment-text {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.5rem;
+    }
+
+    .reply-toggle {
+      background: transparent;
+      border: none;
+      color: var(--accent);
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .replies-box {
+      margin-top: 0.6rem;
+      padding-left: 0.9rem;
+      border-left: 2px solid rgba(56, 189, 248, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .reply-item {
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      background: rgba(15, 23, 42, 0.75);
+      padding: 0.5rem 0.7rem;
+      border-radius: 6px;
+    }
+
+    .reply-form {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .reply-form input {
+      background: #090e1a;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-size: 0.82rem;
+      padding: 0.38rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    @media (max-width: 860px) {
+      .page-shell {
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
-  <main class="container">
-    <!-- Profile Section -->
-    <header class="profile-header">
-      <div class="avatar-wrap">
-        <img src="./assets/profile.jpg" alt="Manasij" onerror="this.style.display='none'" />
+  <!-- Synthetic EBSD Microstructure Header -->
+  <header class="ebsd-banner">
+    <canvas id="ebsdCanvas"></canvas>
+    <!-- Optional: if you later add ./assets/ebsd.png, it overlays automatically -->
+    <img class="ebsd-photo" src="./assets/ebsd.png" alt="" onerror="this.style.display='none'" />
+    <div class="ebsd-overlay"></div>
+    <div class="ebsd-banner-inner">
+      <div class="banner-title-group">
+        <h1>Interactive Crystallography &amp; Materials Modeling Suite</h1>
+        <p>Browser-based 3D crystal structure viewers, GSFE atomistic simulations, and constitutive hardening tools</p>
       </div>
-      <div class="profile-info">
-        <h1>Interactive Crystallography &amp; Materials Web Apps</h1>
-        <p>
-          Browser-based 3D visualization and modeling tools for crystal structures, orientation relationships,
-          generalized stacking fault energy (GSFE) simulations, and crystal plasticity hardening laws.
-        </p>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <!-- Left Column Panels -->
+    <aside class="left-sidebar">
+      <!-- 1. Compact Profile Picture + Name + Email IDs -->
+      <section class="side-panel identity-panel">
+        <div class="identity-top">
+          <div class="avatar-ring">
+            <img src="./assets/profile.jpg" alt="Manasij Yadava" onerror="this.style.display='none'" />
+          </div>
+          <div class="identity-name">
+            <h2>Manasij Yadava</h2>
+            <span>Materials Science &amp; Engineering</span>
+          </div>
+        </div>
+        <div class="email-list">
+          <div class="email-item">
+            <a href="mailto:manasijy@gmail.com">manasijy@gmail.com</a>
+            <button class="copy-btn" type="button" onclick="copyText('manasijy@gmail.com', this)">Copy</button>
+          </div>
+          <div class="email-item">
+            <a href="mailto:manasijy@outlook.com">manasijy@outlook.com</a>
+            <button class="copy-btn" type="button" onclick="copyText('manasijy@outlook.com', this)">Copy</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Research IDs (includes ORCID iD) -->
+      <section class="side-panel">
+        <div class="panel-header">
+          <span>Research IDs</span>
+        </div>
+        <ul class="id-list">
+          <li>
+            <span class="id-label">ORCID iD</span>
+            <a href="https://orcid.org/0000-0002-1866-6930" target="_blank" rel="noopener">0000-0002-1866-6930</a>
+          </li>
+          <li>
+            <span class="id-label">Scopus Author ID</span>
+            <a href="https://www.scopus.com/authid/detail.uri?authorId=24781364600" target="_blank" rel="noopener">24781364600</a>
+          </li>
+          <li>
+            <span class="id-label">ResearcherID (Web of Science)</span>
+            <a href="https://www.webofscience.com/wos/author/record/J-7066-2019" target="_blank" rel="noopener">J-7066-2019</a>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 3. Academic & Developer Profiles -->
+      <section class="side-panel">
+        <div class="panel-header">
+          <span>Academic &amp; Developer Profiles</span>
+        </div>
+        <div class="link-row">
+          <a href="https://www.researchgate.net/profile/Manasij_Yadava" target="_blank" rel="noopener">ResearchGate Profile</a>
+          <span class="ext">&nearr;</span>
+        </div>
+        <div class="link-row">
+          <a href="https://github.com/manasijy" target="_blank" rel="noopener">GitHub Profile</a>
+          <span class="ext">&nearr;</span>
+        </div>
+        <div class="link-row">
+          <a href="https://www.growkudos.com/profile/manasij_yadava" target="_blank" rel="noopener">Kudos Profile</a>
+          <span class="ext">&nearr;</span>
+        </div>
+        <div class="link-row">
+          <a href="https://www.linkedin.com/in/manasij-yadava" target="_blank" rel="noopener">LinkedIn Profile</a>
+          <span class="ext">&nearr;</span>
+        </div>
+      </section>
+
+      <!-- 4. Research Interests (static non-clickable tags) -->
+      <section class="side-panel">
+        <div class="panel-header">
+          <span>Research Interests</span>
+        </div>
+        <div class="interest-tags">
+          <span class="interest-chip">Friction Stir Welding</span>
+          <span class="interest-chip">Thermal activation</span>
+          <span class="interest-chip">Deformation</span>
+          <span class="interest-chip">Texture</span>
+          <span class="interest-chip">Age hardenable aluminium alloys</span>
+          <span class="interest-chip">Texture modeling</span>
+          <span class="interest-chip">Strain Hardening</span>
+          <span class="interest-chip">Strengthening Mechanisms</span>
+          <span class="interest-chip">HCP deformation</span>
+          <span class="interest-chip">Crystal plasticity simulation</span>
+        </div>
+      </section>
+
+      <!-- 5. Location -->
+      <section class="side-panel">
+        <div class="panel-header">
+          <span>Location</span>
+        </div>
+        <div style="font-size: 0.85rem; color: var(--text-secondary);">India</div>
+      </section>
+    </aside>
+
+    <!-- Right Workspace Column -->
+    <div class="right-workspace">
+      <!-- Search Bar & Section Navigation -->
+      <div class="toolbar">
+        <div class="search-box">
+          <input
+            type="search"
+            id="appSearchInput"
+            placeholder="Search apps by name, lattice (FCC, BCC, HCP), GSFE, Voce, VPSC..."
+            aria-label="Search applications"
+          />
+          <button type="button" class="clear-search" id="clearSearchBtn" title="Clear search">&times;</button>
+        </div>
+        <span class="apps-count" id="appsCount">Showing 6 of 6 apps</span>
+        <div class="nav-pills">
+          <a class="nav-pill active" href="#appsSection">Apps</a>
+          <a class="nav-pill" href="#feedbackSection">Feedback &amp; Replies</a>
+        </div>
       </div>
-    </header>
 
-    <div class="section-label">Applications</div>
-
-    <!-- Apps Grid -->
-    <section class="apps-grid">
-      <a class="app-card" href="./Crystal-Explorer-App/dist/">
-        <div class="app-thumb">
-          <img src="./assets/icon-crystal-explorer.svg" alt="Crystal Explorer App preview" />
-        </div>
-        <div class="app-body">
-          <div class="app-title">
-            <span>Crystal-Explorer-App</span>
-            <span class="arrow">&rarr;</span>
+      <!-- Applications Grid -->
+      <section id="appsSection" class="apps-grid">
+        <a class="app-card" href="./Crystal-Explorer-App/dist/" data-keywords="crystal explorer unit cell fcc bcc hcp interstitial octahedral tetrahedral planes directions packing">
+          <div class="app-thumb">
+            <img src="./assets/icon-crystal-explorer.svg" alt="Crystal Explorer App preview" />
           </div>
-          <p class="app-desc">
-            Explore metallic unit cells, atomic packing, crystallographic planes/directions, and octahedral &amp; tetrahedral interstitial sites.
-          </p>
-        </div>
-      </a>
-
-      <a class="app-card" href="./Crystal-Orientation-Viewer/dist/">
-        <div class="app-thumb">
-          <img src="./assets/icon-crystal-orientation.svg" alt="Crystal Orientation Viewer preview" />
-        </div>
-        <div class="app-body">
-          <div class="app-title">
-            <span>Crystal-Orientation-Viewer</span>
-            <span class="arrow">&rarr;</span>
+          <div class="app-body">
+            <div class="app-title">
+              <span>Crystal-Explorer-App</span>
+              <span class="arrow">&rarr;</span>
+            </div>
+            <p class="app-desc">
+              Explore metallic unit cells, atomic packing, crystallographic planes/directions, and octahedral &amp; tetrahedral interstitial sites.
+            </p>
+            <div class="app-tags">
+              <span class="app-tag">FCC / BCC / HCP</span>
+              <span class="app-tag">Interstitial Voids</span>
+            </div>
           </div>
-          <p class="app-desc">
-            Interactive 3D viewer for crystal rotations, Bunge Euler angles (&phi;<sub>1</sub>, &Phi;, &phi;<sub>2</sub>), and sample-to-crystal coordinate frames.
-          </p>
-        </div>
-      </a>
+        </a>
 
-      <a class="app-card" href="./CrystOR-App/dist/">
-        <div class="app-thumb">
-          <img src="./assets/icon-crystOR.svg" alt="CrystOR App preview" />
-        </div>
-        <div class="app-body">
-          <div class="app-title">
-            <span>CrystOR-App</span>
-            <span class="arrow">&rarr;</span>
+        <a class="app-card" href="./Crystal-Orientation-Viewer/dist/" data-keywords="crystal orientation viewer bunge euler angles texture modeling rotation sample frame">
+          <div class="app-thumb">
+            <img src="./assets/icon-crystal-orientation.svg" alt="Crystal Orientation Viewer preview" />
           </div>
-          <p class="app-desc">
-            Visualize all 14 Bravais lattices, parent&ndash;child orientation relationships (KS, NW, Burgers, Hydrides), and deformation twins.
-          </p>
-        </div>
-      </a>
+          <div class="app-body">
+            <div class="app-title">
+              <span>Crystal-Orientation-Viewer</span>
+              <span class="arrow">&rarr;</span>
+            </div>
+            <p class="app-desc">
+              Interactive 3D viewer for crystal rotations, Bunge Euler angles (&phi;<sub>1</sub>, &Phi;, &phi;<sub>2</sub>), and sample-to-crystal coordinate frames.
+            </p>
+            <div class="app-tags">
+              <span class="app-tag">Bunge Euler</span>
+              <span class="app-tag">Texture</span>
+            </div>
+          </div>
+        </a>
 
-      <a class="app-card" href="./GSFE-App/dist/">
-        <div class="app-thumb">
-          <img src="./assets/icon-GSFE.svg" alt="GSFE MD Simulation preview" />
-        </div>
-        <div class="app-body">
-          <div class="app-title">
-            <span>GSFE Simulator</span>
-            <span class="arrow">&rarr;</span>
+        <a class="app-card" href="./CrystOR-App/dist/" data-keywords="crystor bravais lattices orientation relationship ks nw burgers hydrides twins hcp deformation">
+          <div class="app-thumb">
+            <img src="./assets/icon-crystOR.svg" alt="CrystOR App preview" />
           </div>
-          <p class="app-desc">
-            Molecular dynamics simulation of atomic plane shearing in FCC, BCC, and HCP lattices with real-time &gamma;(u) and shear stress &tau;(u) curves.
-          </p>
-        </div>
-      </a>
+          <div class="app-body">
+            <div class="app-title">
+              <span>CrystOR-App</span>
+              <span class="arrow">&rarr;</span>
+            </div>
+            <p class="app-desc">
+              Visualize all 14 Bravais lattices, parent&ndash;child orientation relationships (KS, NW, Burgers, Hydrides), and deformation twins.
+            </p>
+            <div class="app-tags">
+              <span class="app-tag">14 Bravais</span>
+              <span class="app-tag">ORs &amp; Twins</span>
+            </div>
+          </div>
+        </a>
 
-      <a class="app-card" href="./Voce-ppt/dist/">
-        <div class="app-thumb">
-          <img src="./assets/icon-voce-ppt.svg" alt="Voce and Precipitation Hardening preview" />
-        </div>
-        <div class="app-body">
-          <div class="app-title">
-            <span>Voce-ppt Hardening</span>
-            <span class="arrow">&rarr;</span>
+        <a class="app-card" href="./GSFE-App/dist/" data-keywords="gsfe md molecular dynamics generalized stacking fault energy slip shear stress fcc bcc hcp deformation">
+          <div class="app-thumb">
+            <img src="./assets/icon-GSFE.svg" alt="GSFE MD Simulation preview" />
           </div>
-          <p class="app-desc">
-            Interactive graphical explorer for Voce, saturation evolution, and precipitation hardening constitutive equations with multi-curve comparison.
-          </p>
-        </div>
-      </a>
+          <div class="app-body">
+            <div class="app-title">
+              <span>GSFE Simulator</span>
+              <span class="arrow">&rarr;</span>
+            </div>
+            <p class="app-desc">
+              Molecular dynamics simulation of atomic plane shearing in FCC, BCC, and HCP lattices with real-time &gamma;(u) and shear stress &tau;(u) curves.
+            </p>
+            <div class="app-tags">
+              <span class="app-tag">MD Simulation</span>
+              <span class="app-tag">&gamma;-Surface</span>
+            </div>
+          </div>
+        </a>
 
-      <a class="app-card" href="./ExtendedVoce-VPSC-fitter-web/dist/">
-        <div class="app-thumb">
-          <img src="./assets/icon-extended-voce-fit.svg" alt="Extended Voce Fit App preview" />
-        </div>
-        <div class="app-body">
-          <div class="app-title">
-            <span>Extended Voce Fit</span>
-            <span class="arrow">&rarr;</span>
+        <a class="app-card" href="./Voce-ppt/dist/" data-keywords="voce ppt precipitation hardening strain hardening strengthening mechanisms crystal plasticity saturation">
+          <div class="app-thumb">
+            <img src="./assets/icon-voce-ppt.svg" alt="Voce-ppt Hardening preview" />
           </div>
-          <p class="app-desc">
-            Interactive curve-fitting tool for experimental and VPSC stress&ndash;strain data using the Extended Voce hardening law with auto-fit and manual sliders.
-          </p>
+          <div class="app-body">
+            <div class="app-title">
+              <span>Voce-ppt Hardening</span>
+              <span class="arrow">&rarr;</span>
+            </div>
+            <p class="app-desc">
+              Interactive graphical explorer for Voce, saturation evolution, and precipitation hardening constitutive equations with multi-curve comparison.
+            </p>
+            <div class="app-tags">
+              <span class="app-tag">Strain Hardening</span>
+              <span class="app-tag">Precipitation</span>
+            </div>
+          </div>
+        </a>
+
+        <a class="app-card" href="./ExtendedVoce-VPSC-fitter-web/dist/" data-keywords="extended voce fit vpsc stress strain curve fitting crystal plasticity simulation">
+          <div class="app-thumb">
+            <img src="./assets/icon-extended-voce-fit.svg" alt="Extended Voce Fit App preview" />
+          </div>
+          <div class="app-body">
+            <div class="app-title">
+              <span>Extended Voce Fit</span>
+              <span class="arrow">&rarr;</span>
+            </div>
+            <p class="app-desc">
+              Interactive curve-fitting tool for experimental and VPSC stress&ndash;strain data using the Extended Voce hardening law with auto-fit and manual sliders.
+            </p>
+            <div class="app-tags">
+              <span class="app-tag">VPSC / Exp Data</span>
+              <span class="app-tag">Curve Fitting</span>
+            </div>
+          </div>
+        </a>
+      </section>
+
+      <div class="empty-state" id="emptyState">
+        No applications matched your search. <button type="button" class="copy-btn" onclick="resetSearch()">Reset Search</button>
+      </div>
+
+      <!-- Feedback & Threaded Replies Section -->
+      <section id="feedbackSection" class="feedback-section">
+        <div class="feedback-header">
+          <h2>User Feedback &amp; Discussion</h2>
+          <p>Post feedback, feature requests, or questions about the apps, and read or reply to community messages.</p>
         </div>
-      </a>
-    </section>
+
+        <!-- Giscus GitHub Discussions Mount (activates automatically when repoId & categoryId are filled below) -->
+        <div id="giscusContainer"></div>
+
+        <!-- Built-in Interactive Message & Reply Board -->
+        <div id="localThreadContainer">
+          <form class="thread-form" id="newMessageForm">
+            <div class="thread-row">
+              <input type="text" id="msgAuthor" placeholder="Your Name / Affiliation" required style="flex: 1 1 200px;" />
+              <select id="msgApp" style="flex: 1 1 200px;">
+                <option value="General">Topic: General / All Apps</option>
+                <option value="Crystal-Explorer-App">Crystal-Explorer-App</option>
+                <option value="Crystal-Orientation-Viewer">Crystal-Orientation-Viewer</option>
+                <option value="CrystOR-App">CrystOR-App</option>
+                <option value="GSFE Simulator">GSFE Simulator</option>
+                <option value="Voce-ppt Hardening">Voce-ppt Hardening</option>
+                <option value="Extended Voce Fit">Extended Voce Fit</option>
+              </select>
+            </div>
+            <textarea id="msgBody" placeholder="Write your message, suggestion, or question..." required></textarea>
+            <button type="submit" class="btn-primary">Post Message</button>
+          </form>
+
+          <div class="comment-list" id="commentList"></div>
+        </div>
+      </section>
+    </div>
   </main>
+
+  <script>
+    /* 1. Synthetic Voronoi EBSD IPF Microstructure Generator */
+    (function renderSyntheticEBSD() {
+      const canvas = document.getElementById("ebsdCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const w = (canvas.width = 1400);
+      const h = (canvas.height = 180);
+
+      let seed = 4219;
+      const rand = () => {
+        seed = (seed * 16807) % 2147483647;
+        return (seed - 1) / 2147483646;
+      };
+
+      const ipfColors = [
+        [220, 53, 69],   [40, 167, 69],   [37, 99, 235],
+        [219, 39, 119],  [16, 185, 129],  [124, 58, 237],
+        [234, 88, 12],   [6, 182, 212],   [79, 70, 229],
+        [190, 24, 93],   [5, 150, 105],   [29, 78, 216]
+      ];
+
+      const numGrains = 68;
+      const grains = Array.from({ length: numGrains }, () => ({
+        x: rand() * w,
+        y: rand() * h,
+        color: ipfColors[Math.floor(rand() * ipfColors.length)],
+        gradX: (rand() - 0.5) * 0.18,
+        gradY: (rand() - 0.5) * 0.18
+      }));
+
+      const imgData = ctx.createImageData(w, h);
+      const data = imgData.data;
+
+      for (let y = 0; y < h; y += 2) {
+        for (let x = 0; x < w; x += 2) {
+          let d1 = Infinity, d2 = Infinity, best = 0;
+          for (let i = 0; i < numGrains; i++) {
+            const dx = x - grains[i].x;
+            const dy = y - grains[i].y;
+            const d = dx * dx + dy * dy;
+            if (d < d1) {
+              d2 = d1;
+              d1 = d;
+              best = i;
+            } else if (d < d2) {
+              d2 = d;
+            }
+          }
+          const isBoundary = Math.sqrt(d2) - Math.sqrt(d1) < 2.1;
+          const g = grains[best];
+          const shade = 1 + (x - g.x) * g.gradX * 0.015 + (y - g.y) * g.gradY * 0.015;
+          const r = isBoundary ? 12 : Math.min(255, Math.max(0, g.color[0] * shade));
+          const gr = isBoundary ? 17 : Math.min(255, Math.max(0, g.color[1] * shade));
+          const b = isBoundary ? 28 : Math.min(255, Math.max(0, g.color[2] * shade));
+
+          for (let dy = 0; dy < 2 && y + dy < h; dy++) {
+            for (let dx = 0; dx < 2 && x + dx < w; dx++) {
+              const idx = ((y + dy) * w + (x + dx)) * 4;
+              data[idx] = r;
+              data[idx + 1] = gr;
+              data[idx + 2] = b;
+              data[idx + 3] = 255;
+            }
+          }
+        }
+      }
+      ctx.putImageData(imgData, 0, 0);
+    })();
+
+    /* 2. Copy Email Helper */
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = "Copied";
+        setTimeout(() => { btn.textContent = orig; }, 1400);
+      });
+    }
+
+    /* 3. Live App Search */
+    const searchInput = document.getElementById("appSearchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const appsCount = document.getElementById("appsCount");
+    const emptyState = document.getElementById("emptyState");
+    const cards = Array.from(document.querySelectorAll(".app-card"));
+
+    function filterApps() {
+      const q = searchInput.value.trim().toLowerCase();
+      clearSearchBtn.style.display = q ? "block" : "none";
+      let visible = 0;
+
+      cards.forEach((card) => {
+        const text = (card.textContent + " " + (card.dataset.keywords || "")).toLowerCase();
+        const match = !q || text.includes(q);
+        card.style.display = match ? "flex" : "none";
+        if (match) visible++;
+      });
+
+      appsCount.textContent = `Showing ${visible} of ${cards.length} apps`;
+      emptyState.style.display = visible === 0 ? "block" : "none";
+    }
+
+    function resetSearch() {
+      searchInput.value = "";
+      filterApps();
+    }
+
+    searchInput.addEventListener("input", filterApps);
+    clearSearchBtn.addEventListener("click", resetSearch);
+
+    /* 4. Multi-User Feedback & Replies (Giscus GitHub Discussions + Local Fallback) */
+    const GISCUS_CONFIG = {
+      repo: "manasijy/my-apps",
+      repoId: "",       // Paste data-repo-id from https://giscus.app
+      category: "General",
+      categoryId: ""    // Paste data-category-id from https://giscus.app
+    };
+
+    (function initFeedbackBoard() {
+      if (GISCUS_CONFIG.repoId && GISCUS_CONFIG.categoryId) {
+        document.getElementById("localThreadContainer").style.display = "none";
+        const script = document.createElement("script");
+        script.src = "https://giscus.app/client.js";
+        script.setAttribute("data-repo", GISCUS_CONFIG.repo);
+        script.setAttribute("data-repo-id", GISCUS_CONFIG.repoId);
+        script.setAttribute("data-category", GISCUS_CONFIG.category);
+        script.setAttribute("data-category-id", GISCUS_CONFIG.categoryId);
+        script.setAttribute("data-mapping", "pathname");
+        script.setAttribute("data-strict", "0");
+        script.setAttribute("data-reactions-enabled", "1");
+        script.setAttribute("data-emit-metadata", "0");
+        script.setAttribute("data-input-position", "top");
+        script.setAttribute("data-theme", "dark");
+        script.setAttribute("data-lang", "en");
+        script.crossOrigin = "anonymous";
+        script.async = true;
+        document.getElementById("giscusContainer").appendChild(script);
+        return;
+      }
+
+      const STORAGE_KEY = "manasijy_apps_feedback_v1";
+      const defaultThreads = [
+        {
+          id: "welcome-1",
+          author: "Manasij Yadava",
+          topic: "General",
+          date: "Welcome",
+          text: "Welcome! Feel free to leave feedback on CrystOR-App, Crystal-Explorer-App, GSFE Simulator, or the Voce hardening tools below.",
+          replies: []
+        }
+      ];
+
+      let threads = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || defaultThreads;
+      const commentList = document.getElementById("commentList");
+
+      function saveThreads() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(threads));
+      }
+
+      function escapeHtml(str) {
+        return str.replace(/[&<>"']/g, (m) => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[m]));
+      }
+
+      function renderThreads() {
+        commentList.innerHTML = threads.map((t, idx) => `
+          <div class="comment-card">
+            <div class="comment-meta">
+              <div>
+                <span class="comment-author">${escapeHtml(t.author)}</span>
+                <span class="comment-topic">${escapeHtml(t.topic)}</span>
+              </div>
+              <span>${escapeHtml(t.date)}</span>
+            </div>
+            <div class="comment-text">${escapeHtml(t.text)}</div>
+            <button type="button" class="reply-toggle" onclick="toggleReplyForm(${idx})">Reply (${t.replies.length})</button>
+            <div class="replies-box" id="replies-${idx}">
+              ${t.replies.map((r) => `
+                <div class="reply-item">
+                  <strong style="color: var(--accent-green);">${escapeHtml(r.author)}</strong>
+                  <span style="color: var(--text-muted); font-size: 0.72rem;"> &bull; ${escapeHtml(r.date)}</span>
+                  <div style="margin-top: 0.2rem;">${escapeHtml(r.text)}</div>
+                </div>
+              `).join("")}
+              <form class="reply-form" id="replyForm-${idx}" style="display:none;" onsubmit="submitReply(event, ${idx})">
+                <input type="text" name="rAuthor" placeholder="Your name" required style="max-width: 160px;" />
+                <input type="text" name="rText" placeholder="Write a reply..." required />
+                <button type="submit" class="copy-btn" style="padding: 0.35rem 0.7rem; color: var(--accent);">Send</button>
+              </form>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      window.toggleReplyForm = function (idx) {
+        const f = document.getElementById(`replyForm-${idx}`);
+        if (f) f.style.display = f.style.display === "none" ? "flex" : "none";
+      };
+
+      window.submitReply = function (e, idx) {
+        e.preventDefault();
+        const form = e.target;
+        const rAuthor = form.rAuthor.value.trim();
+        const rText = form.rText.value.trim();
+        if (!rAuthor || !rText) return;
+        threads[idx].replies.push({
+          author: rAuthor,
+          text: rText,
+          date: new Date().toLocaleDateString()
+        });
+        saveThreads();
+        renderThreads();
+      };
+
+      document.getElementById("newMessageForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const author = document.getElementById("msgAuthor").value.trim();
+        const topic = document.getElementById("msgApp").value;
+        const text = document.getElementById("msgBody").value.trim();
+        if (!author || !text) return;
+        threads.unshift({
+          id: Date.now().toString(),
+          author,
+          topic,
+          date: new Date().toLocaleDateString(),
+          text,
+          replies: []
+        });
+        saveThreads();
+        renderThreads();
+        document.getElementById("msgBody").value = "";
+      });
+
+      renderThreads();
+    })();
+  </script>
 </body>
 </html>
